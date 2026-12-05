@@ -12,7 +12,10 @@ function Keyframe.new(object)
     return self
 end
 
-function Keyframe:add(data)
+function Keyframe:add(time, values, data)
+    data = data or {}
+    data.time = time
+    data.values = values
     table.insert(self.frames, data)
 end
 
