@@ -47,6 +47,7 @@ end
 
 function outline:stop()
     love.graphics.setCanvas(self.prev_canvas)
+    love.graphics.setBlendMode("alpha", "premultiplied")
 
     love.graphics.setShader(self.shader)
     for x = -self.offset, self.offset do
@@ -59,6 +60,7 @@ function outline:stop()
 
     love.graphics.setShader(self.prev_shader)
     love.graphics.draw(self.canvas)
+    love.graphics.setBlendMode("alpha")
 end
 
 local cleanedge = {}
