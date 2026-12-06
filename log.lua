@@ -67,7 +67,7 @@ function Log:draw()
     if CONSOLE then
         love.graphics.setColor(1, 1, 1, 0.2+self.alpha)
         love.graphics.rectangle("fill", 0, 0, self.spring_w, self.spring_h)
-        love.graphics.setScissor(0, 0, self.spring_w, self.spring_h)
+        love.graphics.setScissor(0, 0, math.max(0, self.spring_w), math.max(0, self.spring_h))
         Color.reset()
         for i, log in ipairs(self.logs) do
             local y = (#self.logs-i-self.anim+self.spring_scroll)*font:getHeight()
