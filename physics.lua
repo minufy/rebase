@@ -5,12 +5,13 @@ Physics = {}
 ---@param cb function
 ---@param radius number
 ---@return boolean
-function Physics.dist(object, group, cb, radius)
+function Physics.dist(object, group, radius, cb, self)
     local ret = false
+    self = self or object
     for _, other in ipairs(group) do
         if object ~= other and math.dist(object, other) <= radius then
             if cb then
-                cb(object, other)
+                cb(self, other)
             end
             ret = true
         end
@@ -22,12 +23,13 @@ end
 ---@param group table[string]
 ---@param cb function
 ---@return boolean
-function Physics.col(object, group, cb)
+function Physics.col(object, group, cb, self)
     local ret = false
+    self = self or object
     for _, other in ipairs(group) do
         if object ~= other and AABB(object, other) then
             if cb then
-                cb(object, other)
+                cb(self, other)
             end
             ret = true
         end
