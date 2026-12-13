@@ -51,17 +51,17 @@ function Level:init()
     end
 end
 
-function Level:load_level(level_name, game)
+function Level:load_level(level_name, world)
     local contents, _ = love.filesystem.read("assets/levels/"..level_name..".json")
     if contents then
         local inits = {}
         local level_data = json.decode(contents)
         for _, layer in ipairs(level_data.layers) do
             if layer.tileset then
-                game:add(ENTITIES.tiles.new(layer))
+                world:add(ENTITIES.tiles.new(layer))
             elseif layer.entities then
                 for _, entity in ipairs(layer.entities) do
-                    local object = game:add(ENTITIES[entity.name].new(entity))
+                    local object = world:add(ENTITIES[entity.name].new(entity))
                     if object.init then
                         table.insert(inits, function ()
                             object:init()
@@ -70,7 +70,7 @@ function Level:load_level(level_name, game)
                 end
             elseif layer.decals then
                 for _, decal in ipairs(layer.decals) do
-                    game:add(ENTITIES.decal.new(decal))
+                    world:add(ENTITIES.decal.new(decal))
                 end
             end
         end
